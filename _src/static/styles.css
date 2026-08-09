@@ -36,10 +36,12 @@
 
 html {
   color-scheme: light;
+  background: var(--paper) url("background.jpg") no-repeat center top / cover fixed;
 }
 
 body {
-  background: var(--paper);
+  /* Translucent paper veil over the background image keeps text at AA contrast. */
+  background: rgba(250, 250, 247, 0.92);
   color: var(--ink);
   font-family: var(--font-body);
   font-size: var(--step-0);
@@ -294,6 +296,13 @@ th {
   }
 }
 
+/* Fixed backgrounds are janky on small/touch screens; let it scroll there. */
+@media (max-width: 48rem) {
+  html {
+    background-attachment: scroll;
+  }
+}
+
 /* ---- Footer ---- */
 
 footer {
@@ -314,6 +323,10 @@ footer {
 /* ---- Print ---- */
 
 @media print {
+  html {
+    background: #fff;
+  }
+
   body {
     background: #fff;
     color: #000;

@@ -95,7 +95,7 @@ def main() -> int:
     written.append("robots.txt")
 
     # Static assets and .nojekyll
-    for asset in ("styles.css", "favicon.svg"):
+    for asset in ("styles.css", "favicon.svg", "background.jpg"):
         shutil.copyfile(SRC / "static" / asset, ROOT / asset)
         written.append(asset)
     (ROOT / ".nojekyll").write_text("", encoding="utf-8")
