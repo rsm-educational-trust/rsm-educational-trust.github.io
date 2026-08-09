@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+    <section>
+      <h1>Activities</h1>
+      {% if activities_note %}
+      <p class="note">{{ activities_note }}</p>
+      {% endif %}
+    </section>
+
+    {% set ongoing = activities | selectattr("status", "equalto", "ongoing") | list %}
+    {% set planned = activities | selectattr("status", "equalto", "planned") | list %}
+
+    {% if ongoing %}
+    <section>
+      <h2>Ongoing programmes</h2>
+      <ul class="activity-list">
+        {% for activity in ongoing %}
+        <li>
+          <h3>{{ activity.area }} <span class="status status-ongoing">Ongoing</span></h3>
+          <p>{{ activity.description }}</p>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+
+    {% if planned %}
+    <section>
+      <h2>Planned programme areas</h2>
+      <ul class="activity-list">
+        {% for activity in planned %}
+        <li>
+          <h3>{{ activity.area }} <span class="status status-planned">Planned</span></h3>
+          <p>{{ activity.description }}</p>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+
+    {% if not activities %}
+    <section>
+      <p>[TO BE UPDATED]</p>
+    </section>
+    {% endif %}
+{% endblock %}

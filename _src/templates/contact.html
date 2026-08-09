@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+    <section>
+      <h1>Contact</h1>
+      <dl class="detail-list">
+        <div>
+          <dt>Registered address</dt>
+          <dd>{{ address or "[TO BE UPDATED]" }}</dd>
+        </div>
+        <div>
+          <dt>Email</dt>
+          <dd>{% if contact.email %}<a href="mailto:{{ contact.email }}">{{ contact.email }}</a>{% else %}[TO BE UPDATED]{% endif %}</dd>
+        </div>
+        <div>
+          <dt>Telephone</dt>
+          <dd>{% if contact.phone %}<a href="tel:{{ contact.phone }}">{{ contact.phone }}</a>{% else %}[TO BE UPDATED]{% endif %}</dd>
+        </div>
+      </dl>
+      <p class="note">Correspondence may be addressed to the Trust at its registered address above.</p>
+    </section>
+{% endblock %}

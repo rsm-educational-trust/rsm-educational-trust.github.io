@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+    <section>
+      <h1>{{ trust.legal_name or "[TO BE UPDATED]" }}</h1>
+      <p class="lede">{{ trust.mission or "[TO BE UPDATED]" }}</p>
+      {% if trust.founding_note %}
+      <p>{{ trust.founding_note }}</p>
+      {% else %}
+      <p>[TO BE UPDATED]</p>
+      {% endif %}
+    </section>
+
+    <section>
+      <h2>Our focus</h2>
+      {% if trust.focus_paragraph %}
+      <p>{{ trust.focus_paragraph }}</p>
+      {% else %}
+      <p>[TO BE UPDATED]</p>
+      {% endif %}
+    </section>
+
+    <section>
+      <h2>Objectives of the Trust</h2>
+      {% if objectives %}
+      <ul class="objective-list">
+        {% for objective in objectives[:4] %}
+        <li>
+          <h3>{{ objective.title }}</h3>
+          <p>{{ objective.text }}</p>
+        </li>
+        {% endfor %}
+      </ul>
+      <p><a href="about.html">All objectives and trustee details&nbsp;&rarr;</a></p>
+      {% else %}
+      <p>[TO BE UPDATED]</p>
+      {% endif %}
+    </section>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+    <section>
+      <h1>About the Trust</h1>
+      {% if trust.founding_note %}
+      <p>{{ trust.founding_note }}</p>
+      {% else %}
+      <p>[TO BE UPDATED]</p>
+      {% endif %}
+      <p>The Trust was registered on {{ registration.date or "[TO BE UPDATED]" }} at {{ registration.authority or "[TO BE UPDATED]" }} under registration number {{ registration.number or "[TO BE UPDATED]" }}. Its registered office is at {{ address or "[TO BE UPDATED]" }}.</p>
+    </section>
+
+    <section>
+      <h2>Objectives</h2>
+      {% if objectives %}
+      <ol class="objective-list">
+        {% for objective in objectives %}
+        <li>
+          <h3>{{ objective.title }}</h3>
+          <p>{{ objective.text }}</p>
+        </li>
+        {% endfor %}
+      </ol>
+      {% else %}
+      <p>[TO BE UPDATED]</p>
+      {% endif %}
+    </section>
+
+    <section>
+      <h2>Trustees</h2>
+      {% if trustees %}
+      <table class="trustee-table">
+        <thead>
+          <tr>
+            <th scope="col">Name</th>
+            <th scope="col">Relation</th>
+            <th scope="col">Designation</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for trustee in trustees %}
+          <tr>
+            <td>{{ trustee.name }}</td>
+            <td>{{ trustee.relation }}</td>
+            <td>{{ trustee.designation }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <p>[TO BE UPDATED]</p>
+      {% endif %}
+    </section>
+{% endblock %}

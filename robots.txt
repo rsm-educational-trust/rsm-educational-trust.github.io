@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rsm-educational-trust.github.io/sitemap.xml

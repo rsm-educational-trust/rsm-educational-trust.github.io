@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+    <section>
+      <h1>Legal and registration information</h1>
+      <dl class="detail-list">
+        <div>
+          <dt>Registered name</dt>
+          <dd>{{ trust.legal_name or "[TO BE UPDATED]" }}</dd>
+        </div>
+        <div>
+          <dt>Registration number</dt>
+          <dd>{{ registration.number or "[TO BE UPDATED]" }}</dd>
+        </div>
+        <div>
+          <dt>Date of registration</dt>
+          <dd>{{ registration.date or "[TO BE UPDATED]" }}</dd>
+        </div>
+        <div>
+          <dt>Registering authority</dt>
+          <dd>{{ registration.authority or "[TO BE UPDATED]" }}</dd>
+        </div>
+        {% if registration.pan %}
+        <div>
+          <dt>PAN</dt>
+          <dd>{{ registration.pan }}</dd>
+        </div>
+        {% endif %}
+        <div>
+          <dt>Registered address</dt>
+          <dd>{{ address or "[TO BE UPDATED]" }}</dd>
+        </div>
+        <div>
+          <dt>12A / 12AB registration</dt>
+          <dd>{{ registration.s12a or "To be updated upon registration" }}</dd>
+        </div>
+        <div>
+          <dt>80G approval</dt>
+          <dd>{{ registration.s80g or "To be updated upon approval" }}</dd>
+        </div>
+        <div>
+          <dt>NGO Darpan ID</dt>
+          <dd>{{ registration.darpan_id or "To be updated upon registration" }}</dd>
+        </div>
+      </dl>
+      <p class="note">This page states the registration particulars of the Trust as recorded with the registering authority. For verification or correspondence, please use the contact details given on the <a href="contact.html">contact page</a>.</p>
+    </section>
+{% endblock %}
